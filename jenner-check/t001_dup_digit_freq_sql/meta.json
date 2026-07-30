@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_dup_digit_freq_sql",
+  "source_file": "utl-frequency-of-duplicated-digits-in-social-security-numbers-in-wps-r-python-sql.sas",
+  "source_blob_sha": "6b715090ce41fb382b66ee3916acb6c611d2e86a",
+  "source_commit": "29218018738941b09fd08bd39987bc378d88db7c",
+  "notes": "Solution 1 ('wps sql') from the source file: generates 9-digit records (d1-d9), pivots wide-to-long via UNION ALL, counts per-record digit duplicates, and tabulates the duplicate-count distribution. Adapted: libname sd1 'd:/sd1' -> WORK tables; %array/%do_over/%utl_varlist (author's personal macro lib, not in this repo) unrolled into the literal 9-branch UNION ALL they generate; %utl_submit_wps64x(resolve('...')) wrapper removed, PROC SQL body run directly. Sample size reduced from 100 to 10 source records (10 to keep the pivoted 90-row table under this engine's unlicensed 100-row cap) -- same query, same logic, smaller N. R and Python solutions in the same source file (proc r / proc python bridges with sqldf/pandasql and a local SQLite extension) are not reproducible outside the author's own install and are not part of this bundle."
+}
